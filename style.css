@@ -1,473 +1,263 @@
-/* style.css */
+/* Portfolio styles: one column, two typefaces, light and dark themes. */
 
-/* Global Reset/Base: Kill all default bullshit */
-*, *::before, *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+:root {
+    --bg: #f5f2ea;
+    --ink: #1c1b19;
+    --muted: #6a665d;
+    --line: #d8d3c6;
+    --accent: #b4441f;
+
+    --serif: "Newsreader", Georgia, "Times New Roman", serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
-/* Root Variables: Define your chaotic palette */
-:root {
-    --bg-color: #0D0D0D; /* Deep dark, like the abyss */
-    --primary-neon: #00FFFF; /* Electric Cyan */
-    --secondary-neon: #FF00FF; /* Violent Magenta */
-    --error-red: #FF0000; /* Bleeding Red for warnings */
-    --text-color: #E0E0E0; /* Faint grey, barely there */
-    --font-mono: 'Share Tech Mono', monospace; /* Techy and sharp */
-    --font-pixel: 'Press Start 2P', cursive; /* Raw, retro pixel */
+/* Dark theme: used when the visitor's system is dark, unless they picked light. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #161512;
+        --ink: #ece8de;
+        --muted: #9b968a;
+        --line: #302d27;
+        --accent: #e08a62;
+    }
+}
 
-    /* RGB values for transparent effects */
-    --primary-neon-rgb: 0, 255, 255;
-    --secondary-neon-rgb: 255, 0, 255;
-    --error-red-rgb: 255, 0, 0;
-    --text-color-rgb: 224, 224, 224;
+/* Dark theme: chosen with the toggle. */
+:root[data-theme="dark"] {
+    --bg: #161512;
+    --ink: #ece8de;
+    --muted: #9b968a;
+    --line: #302d27;
+    --accent: #e08a62;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth; /* Even chaos has a flow */
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
 }
 
 body {
-    font-family: var(--font-mono);
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    line-height: 1.6;
-    overflow-x: hidden; /* Prevent horizontal scroll from glitch fuckery */
-    -webkit-font-smoothing: antialiased; /* Make the pixels smooth, ironically */
-    text-rendering: optimizeLegibility;
-    position: relative;
-    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="%2300FFFF" stroke="%23FF00FF" stroke-width="1" /></svg>') 8 8, auto; /* Custom glitchy cursor */
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.125rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Scanline Effect: Like a fucked-up CRT screen */
-.scanlines {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-        to bottom,
-        transparent 0%,
-        rgba(10, 10, 10, 0.15) 0.5px,
-        transparent 1px
-    );
-    opacity: 0.3;
-    z-index: 1000;
+/* Layout */
+.site-header,
+main,
+.site-footer {
+    width: min(100% - 2.5rem, 40rem);
+    margin-inline: auto;
 }
 
-/* Glitch Effect Base (for text): Tear it all apart */
-.glitch {
-    position: relative;
-    font-size: 4rem;
-    font-family: var(--font-pixel);
-    color: var(--primary-neon);
-    text-shadow:
-        0 0 5px var(--primary-neon),
-        0 0 10px var(--primary-neon),
-        0 0 20px var(--primary-neon); /* Neon glow */
-    animation: text-flicker 3s infinite linear alternate;
-    text-transform: uppercase;
-    filter: saturate(150%); /* Punch up the colors */
+/* Header */
+.site-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.75rem 1rem;
 }
 
-/* Glitch pseudo-elements: The actual distortion */
-.glitch::before,
-.glitch::after {
-    content: attr(data-text);
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--bg-color); /* Hide the original text behind this */
-    clip: rect(0, 0, 0, 0); /* Start clipped */
+.name {
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: var(--ink);
+    text-decoration: none;
 }
 
-.glitch::before {
-    left: -1px;
-    text-shadow: -1px 0 var(--secondary-neon); /* Magenta offset */
-    animation: glitch-skew 0.7s infinite alternate-reverse, glitch-anim-1 3s infinite linear alternate;
+.site-header nav {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    font-family: var(--mono);
+    font-size: 0.85rem;
 }
 
-.glitch::after {
-    left: 1px;
-    text-shadow: 1px 0 var(--error-red); /* Red offset */
-    animation: glitch-skew 0.8s infinite alternate-reverse, glitch-anim-2 3s infinite linear alternate;
+.site-header nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding-bottom: 0.15rem;
+    border-bottom: 1px solid transparent;
 }
 
-/* Glitch Animation Keyframes: Pure visual mayhem */
-@keyframes glitch-anim-1 {
-    0% { clip: rect(31px, 9999px, 86px, 0); }
-    10% { clip: rect(30px, 9999px, 82px, 0); }
-    20% { clip: rect(10px, 9999px, 60px, 0); }
-    30% { clip: rect(72px, 9999px, 120px, 0); }
-    40% { clip: rect(50px, 9999px, 100px, 0); }
-    50% { clip: rect(20px, 9999px, 70px, 0); }
-    60% { clip: rect(90px, 9999px, 140px, 0); }
-    70% { clip: rect(40px, 9999px, 90px, 0); }
-    80% { clip: rect(60px, 9999px, 110px, 0); }
-    90% { clip: rect(10px, 9999px, 50px, 0); }
-    100% { clip: rect(31px, 9999px, 86px, 0); }
+.site-header nav a:hover,
+.site-header nav a[aria-current="true"] {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
 }
 
-@keyframes glitch-anim-2 {
-    0% { clip: rect(20px, 9999px, 70px, 0); }
-    15% { clip: rect(80px, 9999px, 130px, 0); }
-    30% { clip: rect(10px, 9999px, 60px, 0); }
-    45% { clip: rect(55px, 9999px, 105px, 0); }
-    60% { clip: rect(30px, 9999px, 80px, 0); }
-    75% { clip: rect(95px, 9999px, 145px, 0); }
-    90% { clip: rect(5px, 9999px, 55px, 0); }
-    100% { clip: rect(20px, 9999px, 70px, 0); }
+#theme-toggle {
+    font: inherit;
+    color: var(--muted);
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.2rem 0.75rem;
+    cursor: pointer;
 }
 
-@keyframes glitch-skew {
-    0% { transform: skewX(20deg); filter: blur(1px); }
-    25% { transform: skewX(-20deg); filter: blur(0); }
-    50% { transform: skewX(10deg); filter: blur(1px); }
-    75% { transform: skewX(-15deg); filter: blur(0); }
-    100% { transform: skewX(5deg); filter: blur(1px); }
+#theme-toggle:hover {
+    color: var(--ink);
+    border-color: var(--muted);
 }
 
-@keyframes text-flicker {
-    0%, 100% { opacity: 1; filter: brightness(100%); }
-    5%, 15%, 25%, 35%, 45%, 55%, 65%, 75%, 85%, 95% { opacity: 0.9; filter: brightness(110%); }
-    10%, 20%, 30%, 40%, 50%, 60%, 70%, 80%, 90% { opacity: 1; filter: brightness(100%); }
-    3%, 67% { opacity: 0.8; text-shadow: 0 0 8px var(--primary-neon), 0 0 16px var(--primary-neon); filter: brightness(120%); }
-    17%, 83% { opacity: 0.85; text-shadow: 0 0 6px var(--secondary-neon), 0 0 12px var(--secondary-neon); filter: brightness(130%); }
-    33%, 91% { opacity: 0.9; text-shadow: 0 0 4px var(--error-red), 0 0 8px var(--error-red); filter: brightness(140%); }
-}
-
-/* Header: More glitch, more power */
-header {
-    text-align: center;
-    padding: 2rem 0;
-    font-family: var(--font-pixel);
-    font-size: 2.5rem;
-    color: var(--primary-neon);
-    text-transform: uppercase;
-    position: relative;
-    z-index: 10;
-    overflow: hidden; /* Contain the chaos */
-    cursor: default; /* Keep the cursor sane here */
-}
-
-/* Header specific glitch effect */
-header.glitch-effect {
-    text-shadow:
-        0 0 5px var(--primary-neon),
-        0 0 10px var(--primary-neon),
-        0 0 20px var(--primary-neon);
-    animation: text-flicker 2s infinite linear alternate;
-}
-
-header.glitch-effect::before,
-header.glitch-effect::after {
-    content: attr(data-text);
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--bg-color);
-    clip: rect(0, 0, 0, 0);
-}
-
-header.glitch-effect::before {
-    left: -2px;
-    text-shadow: -2px 0 var(--secondary-neon);
-    animation: glitch-skew 0.5s infinite alternate-reverse, glitch-anim-1 2s infinite linear alternate;
-}
-
-header.glitch-effect::after {
-    left: 2px;
-    text-shadow: 2px 0 var(--error-red);
-    animation: glitch-skew 0.6s infinite alternate-reverse, glitch-anim-2 2s infinite linear alternate;
-}
-
-/* Main Content: Structure for destruction */
-main {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 2rem;
-    position: relative;
-    z-index: 5;
-}
-
-section {
-    padding: 4rem 0;
-    border-bottom: 1px dashed rgba(var(--primary-neon-rgb), 0.3);
-    margin-bottom: 2rem;
-    position: relative;
-    overflow: hidden;
-}
-
-section:last-of-type {
-    border-bottom: none;
-    margin-bottom: 0;
-}
-
-h1, h2, h3 {
-    font-family: var(--font-pixel);
-    color: var(--primary-neon);
-    text-transform: uppercase;
-    margin-bottom: 1.5rem;
-    text-shadow: 0 0 5px var(--primary-neon);
+/* Text */
+h1,
+h2,
+h3 {
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0;
 }
 
 h1 {
-    font-size: 3.5rem;
-    text-align: center;
-    margin-bottom: 2rem;
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    letter-spacing: -0.01em;
 }
 
 h2 {
-    font-size: 2rem;
-    border-bottom: 2px solid var(--secondary-neon);
-    padding-bottom: 0.5rem;
-    margin-left: -1rem; /* Extend border slightly for aggression */
-    padding-left: 1rem;
-    filter: brightness(120%);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
 }
 
 h3 {
     font-size: 1.5rem;
-    color: var(--secondary-neon);
-    filter: brightness(130%);
 }
 
 p {
-    margin-bottom: 1rem;
-    font-size: 1.1rem;
-    color: var(--text-color);
-    filter: brightness(90%);
+    margin: 0 0 1.1rem;
 }
 
-/* Project Card: Your digital weapon's casing */
-.project-card {
-    background-color: rgba(0, 0, 0, 0.5);
-    border: 2px solid var(--primary-neon);
-    padding: 2rem;
-    border-radius: 5px;
-    box-shadow: 0 0 20px rgba(var(--primary-neon-rgb), 0.5);
-    position: relative;
-    overflow: hidden;
-    transition: all 0.3s ease-in-out;
-    filter: hue-rotate(0deg); /* For hover effect */
+a {
+    color: var(--accent);
+    text-underline-offset: 0.2em;
 }
 
-/* Pulsating border effect */
-.project-card::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: linear-gradient(45deg, transparent 45%, var(--secondary-neon) 50%, transparent 55%);
-    animation: rotate-border 5s linear infinite;
-    opacity: 0.1;
-    z-index: -1;
+a:hover {
+    text-decoration-thickness: 2px;
 }
 
-@keyframes rotate-border {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
 }
 
-.project-card:hover {
-    box-shadow: 0 0 30px var(--secondary-neon);
-    border-color: var(--secondary-neon);
-    transform: translateY(-5px) scale(1.01);
-    filter: hue-rotate(360deg) saturate(150%); /* Go nuts on hover */
+/* Sections */
+section {
+    padding-block: 3rem;
+    border-top: 1px solid var(--line);
 }
 
-/* Screenshot Placeholder: Mock the visual, demand the real thing */
-.screenshot-placeholder {
+.intro {
+    border-top: 0;
+    padding-block: 4rem 3rem;
+}
+
+.intro h1 {
+    margin-bottom: 1.25rem;
+}
+
+.intro p {
+    color: var(--muted);
+    max-width: 34rem;
+}
+
+/* Project */
+.project h3 {
+    margin-bottom: 0.25rem;
+}
+
+.meta {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+}
+
+.shot {
+    margin: 1.75rem 0;
+}
+
+.shot img {
+    display: block;
     width: 100%;
-    height: 300px;
-    background: repeating-linear-gradient(45deg, var(--bg-color), var(--bg-color) 10px, rgba(var(--primary-neon-rgb), 0.1) 10px, rgba(var(--primary-neon-rgb), 0.1) 20px);
-    border: 1px dashed var(--error-red);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 1.5rem;
-    font-family: var(--font-pixel);
-    color: var(--error-red);
-    text-align: center;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.shot figcaption {
+    margin-top: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+.links {
+    font-family: var(--mono);
     font-size: 0.9rem;
-    text-shadow: 0 0 5px var(--error-red);
-    animation: error-flicker 0.5s infinite alternate; /* Error flicker */
 }
 
-@keyframes error-flicker {
-    0% { opacity: 0.8; filter: brightness(100%); }
-    50% { opacity: 1; filter: brightness(120%); }
-    100% { opacity: 0.8; filter: brightness(100%); }
+/* Footer */
+.site-footer {
+    padding-block: 2rem 3rem;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
 }
 
-/* Buttons: Access granted, but with style */
-.button {
-    display: inline-block;
-    padding: 0.8rem 1.5rem;
-    background-color: var(--primary-neon);
-    color: var(--bg-color);
-    font-family: var(--font-pixel);
-    text-decoration: none;
-    text-transform: uppercase;
-    border: none;
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.3s ease-in-out;
-    box-shadow: 0 0 10px var(--primary-neon);
-    z-index: 1; /* Ensure button is above its own pseudo elements */
+.site-footer p {
+    margin: 0;
 }
 
-.button:hover {
-    background-color: var(--secondary-neon);
-    color: var(--bg-color);
-    box-shadow: 0 0 15px var(--secondary-neon);
-    transform: scale(1.05);
-}
-
-/* Glitch Button Specifics: Even buttons can be unstable */
-.glitch-button {
-    font-size: 1rem;
-    background: var(--primary-neon);
-    color: var(--bg-color);
-    text-shadow: none;
-    animation: none;
-    padding: 1rem 2rem;
-    border: 2px solid var(--primary-neon);
-}
-
-.glitch-button::before,
-.glitch-button::after {
-    content: attr(data-text);
+/* Skip link: only visible when focused with the keyboard. */
+.skip {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: transparent;
-    color: var(--bg-color);
-    clip: rect(0, 0, 0, 0);
-    text-shadow: none;
-    transition: none;
-    z-index: 2; /* Ensure glitch text is above base button */
+    left: 0.75rem;
+    top: -4rem;
+    padding: 0.5rem 0.9rem;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 4px;
+    z-index: 10;
 }
 
-.glitch-button:hover::before {
-    left: -2px;
-    text-shadow: -2px 0 var(--secondary-neon);
-    animation: glitch-skew 0.3s infinite alternate-reverse, glitch-anim-1 0.7s infinite linear alternate;
+.skip:focus {
+    top: 0.75rem;
 }
 
-.glitch-button:hover::after {
-    left: 2px;
-    text-shadow: 2px 0 var(--error-red);
-    animation: glitch-skew 0.4s infinite alternate-reverse, glitch-anim-2 0.8s infinite linear alternate;
-}
-
-.glitch-button:hover {
-    background-color: var(--primary-neon);
-    border-color: var(--secondary-neon);
-    box-shadow: 0 0 20px var(--secondary-neon);
-    color: transparent; /* Hide original text on hover to show glitch */
-}
-
-/* Link Effect: Subtle digital hum */
-.link-effect {
-    color: var(--primary-neon);
-    text-decoration: none;
-    position: relative;
-    transition: color 0.3s ease;
-}
-.link-effect::after {
-    content: '';
-    position: absolute;
-    width: 100%;
-    height: 1px;
-    bottom: 0;
-    left: 0;
-    background-color: var(--secondary-neon);
-    transform: scaleX(0);
-    transform-origin: bottom right;
-    transition: transform 0.3s ease-out;
-}
-.link-effect:hover {
-    color: var(--secondary-neon);
-    filter: brightness(150%);
-}
-.link-effect:hover::after {
-    transform: scaleX(1);
-    transform-origin: bottom left;
-}
-
-
-/* Footer: The final message */
-footer {
-    text-align: center;
-    padding: 2rem;
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-    color: rgba(var(--text-color-rgb), 0.5);
-    border-top: 1px dashed rgba(var(--primary-neon-rgb), 0.2);
-    margin-top: 2rem;
-    text-shadow: 0 0 2px var(--primary-neon);
-}
-
-/* Responsive adjustments: Make it break properly everywhere */
-@media (max-width: 768px) {
-    h1 {
-        font-size: 2.5rem;
+/* Small screens */
+@media (max-width: 30rem) {
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
     }
-    h2 {
-        font-size: 1.5rem;
-    }
-    .glitch {
-        font-size: 2.5rem;
-    }
-    header {
-        font-size: 2rem;
-    }
-    main {
-        padding: 1rem;
-    }
-    .project-card {
-        padding: 1.5rem;
-    }
-    .button {
-        padding: 0.7rem 1.2rem;
-        font-size: 0.9rem;
+
+    body {
+        font-size: 1.05rem;
     }
 }
 
-@media (max-width: 480px) {
-    h1 {
-        font-size: 1.8rem;
-    }
-    h2 {
-        font-size: 1.2rem;
-    }
-    .glitch {
-        font-size: 1.8rem;
-    }
-    header {
-        font-size: 1.5rem;
-    }
-    p {
-        font-size: 0.95rem;
-    }
-    .button {
-        padding: 0.6rem 1rem;
-        font-size: 0.8rem;
-    }
-    .screenshot-placeholder {
-        height: 200px;
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 }
