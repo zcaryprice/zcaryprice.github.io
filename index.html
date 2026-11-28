@@ -81,7 +81,7 @@
                     <figcaption>The desktop with a few apps open.</figcaption>
                 </figure>
 
-                <p class="links"><a href="https://github.com/shajhgsjhgajshgkjajasfhlkahlalfd/shajhgsjhgajshgkjajasfhlkahlalfd.github.io" target="_blank" rel="noopener noreferrer">View the code on GitHub</a><a href="https://shajhgsjhgajshgkjajasfhlkahlalfd.github.io" target="_blank" rel="noopener noreferrer">View the website</a></p>
+                <p class="links"><a href="https://github.com/shajhgsjhgajshgkjajasfhlkahlalfd/shajhgsjhgajshgkjajasfhlkahlalfd.github.io" target="_blank" rel="noopener noreferrer">View the code on GitHub</a><button type="button" class="link-btn" data-open-links="cxz-links" aria-haspopup="dialog">View the website</button></p>
             </article>
         </section>
 
@@ -94,6 +94,40 @@
             </div>
         </section>
     </main>
+
+
+    <!-- Link picker for Classroom-X-Zone. To add another link, copy one <li> block and change the
+         href, the name and the note. Links open in a new tab. -->
+    <dialog id="cxz-links" class="link-modal" aria-labelledby="cxz-links-title">
+        <div class="link-modal-head">
+            <div>
+                <p class="label">Classroom-X-Zone</p>
+                <h2 id="cxz-links-title">Pick a link</h2>
+            </div>
+            <button type="button" class="modal-close" data-close-modal aria-label="Close">&times;</button>
+        </div>
+        <p class="link-modal-text">The site is hosted in more than one place. If one is blocked or slow, try another.</p>
+        <ul class="link-list">
+            <li>
+                <a href="https://shajhgsjhgajshgkjajasfhlkahlalfd.github.io" target="_blank" rel="noopener noreferrer">
+                    <span class="link-name">Main site</span>
+                    <span class="link-note">GitHub Pages</span>
+                    <span class="link-url"></span>
+                </a>
+                <button type="button" class="copy-btn" aria-label="Copy the Main site link">Copy</button>
+            </li>
+            <!-- Example of another link:
+            <li>
+                <a href="https://your-mirror-link.example" target="_blank" rel="noopener noreferrer">
+                    <span class="link-name">Mirror 1</span>
+                    <span class="link-note">Backup link</span>
+                    <span class="link-url"></span>
+                </a>
+                <button type="button" class="copy-btn" aria-label="Copy the Mirror 1 link">Copy</button>
+            </li>
+            -->
+        </ul>
+    </dialog>
 
     <footer class="site-footer">
         <p>&copy; <span id="year">2026</span> Zach</p>
