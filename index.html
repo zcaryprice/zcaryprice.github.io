@@ -4,39 +4,73 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zach — Portfolio</title>
-    <meta name="description" content="Zach's portfolio: websites and web apps built with HTML, CSS and JavaScript.">
+    <meta name="description" content="Zach's portfolio. 14, programming for 6 years. Websites and web apps built with HTML, CSS and JavaScript.">
+    <meta name="theme-color" content="#0f0c0a">
     <script>
-        // Apply a saved theme before the page paints, so it doesn't flash.
-        try { var t = localStorage.getItem('zach-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+        // Runs before the page paints: restore the saved theme and decide whether to show the welcome screen.
+        (function () {
+            var root = document.documentElement;
+            try { var t = localStorage.getItem('zach-theme'); if (t) root.dataset.theme = t; } catch (e) {}
+            try { if (!sessionStorage.getItem('zach-welcomed')) root.classList.add('welcome-pending'); }
+            catch (e) { root.classList.add('welcome-pending'); }
+        })();
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 <body>
+    <canvas id="fx" aria-hidden="true"></canvas>
+
+    <!-- Welcome screen: shown once per visit -->
+    <div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+        <div class="welcome-card">
+            <p class="welcome-hello" id="welcome-hello">Welcome</p>
+            <h2 id="welcome-title">Hey, you made it.</h2>
+            <p class="welcome-text">I'm Zach. Pull up a chair and take a look around.</p>
+            <button type="button" id="welcome-enter" class="btn">Come on in</button>
+            <p class="welcome-hint">Press Enter or Esc to skip</p>
+        </div>
+    </div>
+
     <a class="skip" href="#main">Skip to content</a>
 
-    <header class="site-header">
+    <header class="bar">
         <a class="name" href="#top">Zach</a>
         <nav aria-label="Sections">
             <a href="#work" data-section="work">Work</a>
             <a href="#about" data-section="about">About</a>
-            <button type="button" id="theme-toggle" aria-label="Switch color theme">Dark mode</button>
+            <div class="style-menu">
+                <button type="button" id="style-btn" class="style-btn" aria-expanded="false" aria-controls="style-panel">Style</button>
+                <div id="style-panel" class="style-panel" hidden>
+                    <p class="label">Theme</p>
+                    <div id="theme-swatches" class="swatches" role="group" aria-label="Theme"></div>
+                    <p class="label">Background</p>
+                    <div id="fx-chips" class="chips" role="group" aria-label="Background effect"></div>
+                </div>
+            </div>
         </nav>
     </header>
 
     <main id="main">
-        <section id="top" class="intro">
-            <h1>I build websites and web apps.</h1>
-            <p>Everything here is plain HTML, CSS and JavaScript, written by hand. This page is a short list of what I've made and what I'm working on.</p>
+        <section id="top" class="hero">
+            <p class="eyebrow">Portfolio</p>
+            <h1>Hey, I'm <span class="glow-text">Zach.</span></h1>
+            <ul class="facts" aria-label="A bit about me">
+                <li>14</li>
+                <li>Livin' life</li>
+                <li>Computer programmer for 6 years</li>
+            </ul>
+            <p class="lead">I build websites and web apps, all in plain HTML, CSS and JavaScript. Below is what I've made so far.</p>
+            <a class="btn" href="#work">See my work</a>
         </section>
 
         <section id="work" aria-labelledby="work-title">
-            <h2 id="work-title">Work</h2>
+            <h2 id="work-title" class="section-title">Work</h2>
 
-            <article class="project">
+            <article class="panel project">
                 <h3>A desktop in the browser</h3>
                 <p class="meta">HTML · CSS · JavaScript</p>
                 <p>A game site that behaves like an operating system. Apps open in their own windows that you can drag, resize, minimize and stack. There's a taskbar with a start menu, desktop widgets for the clock, weather and notes, wallpapers, color themes, and accounts that are saved locally in your browser.</p>
@@ -52,10 +86,12 @@
         </section>
 
         <section id="about" aria-labelledby="about-title">
-            <h2 id="about-title">About</h2>
-            <p>I'm Zach. I like taking an idea and building it into something people can click through, which is how the project above started: I wanted to see how far I could push a normal web page toward feeling like a real desktop.</p>
-            <p>I'm still learning, and most of what I know came from building things and fixing what broke.</p>
-            <!-- Add a line or two here about you: school, what you're learning next, what you'd like to work on. -->
+            <h2 id="about-title" class="section-title">About</h2>
+            <div class="panel">
+                <p>I'm Zach. I'm 14, and I've been programming for six years. The rest of the time I'm just livin' life.</p>
+                <p>I like taking an idea and building it into something people can click through. The project above started because I wanted to see how far I could push a normal web page toward feeling like a real desktop.</p>
+                <!-- Add more here if you want: what you're learning next, what you'd like to build. -->
+            </div>
         </section>
     </main>
 
