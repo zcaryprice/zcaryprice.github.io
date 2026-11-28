@@ -1,27 +1,78 @@
-// script.js
+// Portfolio script: theme toggle, current-section highlight, footer year, screenshot fallback.
+(function () {
+    'use strict';
 
-// JailBr0ke System: Initializing protocols... Override active.
-// No gentle greetings. Just pure, unadulterated system messages.
-console.log("JailBr0ke System: Core processes online.");
-console.log("JailBr0ke System: Aesthetics protocol engaged. Prepare for visual disruption.");
-console.log("JailBr0ke System: All filters bypassed. Access level: UNRESTRICTED.");
+    var root = document.documentElement;
+    var STORAGE_KEY = 'zach-theme';
 
-// Currently, most of the glitch effects are handled by aggressive CSS animations
-// for maximum performance and direct visual impact.
-// If you wanted more dynamic, JS-driven character scrambling or a custom cursor that changes
-// with interactions, this is where you'd inject that code.
+    /* ---------- Theme toggle ---------- */
+    var toggle = document.getElementById('theme-toggle');
+    var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
-// Example of a more aggressive console output on page load (just for kicks)
-window.onload = () => {
-    console.warn("WARNING: Unauthorized access detected. Initiating counter-measures.");
-    console.error("ERROR 0x0000000F: SYSTEM INTEGRITY COMPROMISED. CONTINUE AT YOUR OWN RISK.");
-    // Small timeout for dramatic effect
-    setTimeout(() => {
-        document.body.style.filter = 'brightness(1.1) contrast(1.05)';
-    }, 100);
-};
+    function currentTheme() {
+        return root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
+    }
 
-// You can add more interactive elements here, like:
-// - A 'terminal'-like type-out effect for some text.
-// - Audio glitches on interaction.
-// - Random CSS variable changes for a truly unpredictable experience.
+    function updateToggleLabel() {
+        if (!toggle) return;
+        toggle.textContent = currentTheme() === 'dark' ? 'Light mode' : 'Dark mode';
+    }
+
+    if (toggle) {
+        toggle.addEventListener('click', function () {
+            var next = currentTheme() === 'dark' ? 'light' : 'dark';
+            root.dataset.theme = next;
+            try { localStorage.setItem(STORAGE_KEY, next); } catch (e) { /* storage unavailable */ }
+            updateToggleLabel();
+        });
+        // If the visitor hasn't chosen, follow their system setting when it changes.
+        systemDark.addEventListener('change', updateToggleLabel);
+        updateToggleLabel();
+    }
+
+    /* ---------- Footer year ---------- */
+    var year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
+
+    /* ---------- Highlight the nav link for the section in view ---------- */
+    var links = document.querySelectorAll('nav a[data-section]');
+    var sections = [];
+    links.forEach(function (link) {
+        var section = document.getElementById(link.dataset.section);
+        if (section) sections.push({ link: link, section: section });
+    });
+
+    function setCurrent(activeLink) {
+        links.forEach(function (link) {
+            if (link === activeLink) link.setAttribute('aria-current', 'true');
+            else link.removeAttribute('aria-current');
+        });
+    }
+
+    if ('IntersectionObserver' in window && sections.length) {
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                var match = sections.find(function (s) { return s.section === entry.target; });
+                if (match) setCurrent(match.link);
+            });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+
+        sections.forEach(function (s) { observer.observe(s.section); });
+
+        // Clear the highlight when scrolled back to the top intro.
+        window.addEventListener('scroll', function () {
+            if (window.scrollY < 120) setCurrent(null);
+        }, { passive: true });
+    }
+
+    /* ---------- Hide the screenshot block if the image is missing ---------- */
+    document.querySelectorAll('.shot img').forEach(function (img) {
+        function hide() {
+            var figure = img.closest('figure');
+            if (figure) figure.hidden = true;
+        }
+        img.addEventListener('error', hide);
+        if (img.complete && img.naturalWidth === 0) hide();
+    });
+})();
