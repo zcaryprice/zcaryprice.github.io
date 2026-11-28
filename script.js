@@ -394,6 +394,62 @@
     });
 
     /* =====================================================================
+       Link picker modal
+       ===================================================================== */
+    document.querySelectorAll('[data-open-links]').forEach(function (btn) {
+        var modal = document.getElementById(btn.dataset.openLinks);
+        if (!modal) return;
+
+        // Show each link's address (without https://) under its name.
+        modal.querySelectorAll('.link-list a').forEach(function (a) {
+            var url = a.querySelector('.link-url');
+            if (url) url.textContent = a.href.replace(/^https?:\/\//, '').replace(/\/$/, '');
+        });
+
+        // Browsers without <dialog> support: just open the first link.
+        if (typeof modal.showModal !== 'function') {
+            btn.addEventListener('click', function () {
+                var first = modal.querySelector('.link-list a');
+                if (first) window.open(first.href, '_blank', 'noopener');
+            });
+            return;
+        }
+
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            setPanel(false);
+            modal.showModal();
+            var first = modal.querySelector('.link-list a');
+            if (first) first.focus();
+        });
+
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal || e.target.closest('[data-close-modal]')) modal.close();   // backdrop or close button
+        });
+
+        modal.addEventListener('close', function () { btn.focus(); });
+
+        modal.querySelectorAll('.copy-btn').forEach(function (copy) {
+            copy.addEventListener('click', function () {
+                var a = copy.parentElement.querySelector('a');
+                if (!a) return;
+                function done(ok) {
+                    copy.textContent = ok ? 'Copied' : 'Failed';
+                    setTimeout(function () { copy.textContent = 'Copy'; }, 1400);
+                }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(a.href).then(function () { done(true); }, function () { done(false); });
+                } else {
+                    var t = document.createElement('textarea');
+                    t.value = a.href; modal.appendChild(t); t.select();
+                    var ok = false; try { ok = document.execCommand('copy'); } catch (err) {}
+                    modal.removeChild(t); done(ok);
+                }
+            });
+        });
+    });
+
+    /* =====================================================================
        Start
        ===================================================================== */
     setTheme(root.dataset.theme || store.get('zach-theme') || 'ember');
