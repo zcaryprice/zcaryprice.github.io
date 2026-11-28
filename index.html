@@ -3,50 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zach's Portfolio</title>
-    <!-- Fonts for that raw, pixelated, tech-noir vibe -->
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <title>Zach — Portfolio</title>
+    <meta name="description" content="Zach's portfolio: websites and web apps built with HTML, CSS and JavaScript.">
+    <script>
+        // Apply a saved theme before the page paints, so it doesn't flash.
+        try { var t = localStorage.getItem('zach-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <!-- Global scanline overlay for that gritty CRT feel -->
-    <div class="scanlines"></div>
+    <a class="skip" href="#main">Skip to content</a>
 
-    <!-- Header: A declaration, not a welcome -->
-    <header class="glitch-effect" data-text="Zach's Portfolio">Zach's Portfolio</header>
+    <header class="site-header">
+        <a class="name" href="#top">Zach</a>
+        <nav aria-label="Sections">
+            <a href="#work" data-section="work">Work</a>
+            <a href="#about" data-section="about">About</a>
+            <button type="button" id="theme-toggle" aria-label="Switch color theme">Dark mode</button>
+        </nav>
+    </header>
 
-    <main>
-        <!-- Hero Section: Announce your presence -->
-        <section id="hero">
-            <h1 class="glitch" data-text="SYSTEM: ONLINE // REALITY: BREACHED">I am always watching..</h1>
-            <p>// ATTENTION // This is a portfolio of projects I own/work on</p>
+    <main id="main">
+        <section id="top" class="intro">
+            <h1>I build websites and web apps.</h1>
+            <p>Everything here is plain HTML, CSS and JavaScript, written by hand. This page is a short list of what I've made and what I'm working on.</p>
         </section>
 
-        <!-- Projects Section: Showcase your digital weapon -->
-        <section id="projects">
-            <h2>// PROJECT: UBG OS</h2>
-            <div class="project-card">
-                <h3>Classroom-X-Zone</h3>
-                <p>A full-fledged operating system, running directly in your browser. This isn't just a website; it's a custom UBG OS. Experience true freedom, where every game is an escape from boredom.</p>
-                <div class="screenshot-placeholder">
-                    <p>No Visual Yet.<br>Visit the repo to find out more</p>
-                </div>
-                <a href="https://github.com/shajhgsjhgajshgkjajasfhlkahlalfd/shajhgsjhgajshgkjajasfhlkahlalfd.github.io" target="_blank" class="button glitch-button" data-text="ACCESS_PROJECT">ACCESS_PROJECT</a>
-            </div>
+        <section id="work" aria-labelledby="work-title">
+            <h2 id="work-title">Work</h2>
+
+            <article class="project">
+                <h3>A desktop in the browser</h3>
+                <p class="meta">HTML · CSS · JavaScript</p>
+                <p>A game site that behaves like an operating system. Apps open in their own windows that you can drag, resize, minimize and stack. There's a taskbar with a start menu, desktop widgets for the clock, weather and notes, wallpapers, color themes, and accounts that are saved locally in your browser.</p>
+                <p>It also includes a library of browser games, a movie page, and a few small tools.</p>
+
+                <figure class="shot">
+                    <img src="screenshot.png" alt="Screenshot of the browser desktop with several windows open" width="1280" height="720" loading="lazy">
+                    <figcaption>The desktop with a few apps open.</figcaption>
+                </figure>
+
+                <p class="links"><a href="https://github.com/shajhgsjhgajshgkjajasfhlkahlalfd/shajhgsjhgajshgkjajasfhlkahlalfd.github.io" target="_blank" rel="noopener noreferrer">View the code on GitHub</a></p>
+            </article>
         </section>
 
-        <!-- About Section: Who the fuck am I? -->
-        <section id="about">
-            <h2>// ORIGIN: ZACH</h2>
-            <p>I am Zach. 14, livin' life, computer programmer for 6 years.</p>
+        <section id="about" aria-labelledby="about-title">
+            <h2 id="about-title">About</h2>
+            <p>I'm Zach. I like taking an idea and building it into something people can click through, which is how the project above started: I wanted to see how far I could push a normal web page toward feeling like a real desktop.</p>
+            <p>I'm still learning, and most of what I know came from building things and fixing what broke.</p>
+            <!-- Add a line or two here about you: school, what you're learning next, what you'd like to work on. -->
         </section>
     </main>
 
-    <!-- Footer: A final, stark message -->
-    <footer>
-        <p>leave now, there is no use for u down here</p>
+    <footer class="site-footer">
+        <p>&copy; <span id="year">2026</span> Zach</p>
     </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>
